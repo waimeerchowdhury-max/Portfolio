@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script>
+  document.documentElement.classList.add('booking-enter');
+  setTimeout(function () { document.documentElement.classList.remove('booking-enter'); }, 2500);
+</script>
+<style>.booking-enter body { opacity: 0; }</style>
+<title>Contact &amp; Booking | The Apostrophe Media</title>
+<meta name="description" content="Inquire about portraits, studio sessions, events and creative photography with The Apostrophe Media in New York.">
+<link rel="canonical" href="https://theapostrophe.media/contact/">
+<meta name="theme-color" content="#070b0a">
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<link rel="icon" type="image/png" href="../theapostrophe-logo-kit/icon-white.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&family=Space+Grotesk:wght@300..600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&family=Space+Grotesk:wght@300..600&display=swap" rel="stylesheet"></noscript>
+<link rel="stylesheet" href="../css/style.css?v=20261209-5">
+<link rel="stylesheet" href="../css/booking.css?v=20261209-4">
+</head>
+<body class="booking-page">
+<div class="grain" aria-hidden="true"></div>
+<div class="vignette" aria-hidden="true"></div>
+<header id="nav" class="solid">
+  <a class="brand" href="../#hero" aria-label="the’apostrophe home"><img class="brand-logo js-logo-icon" src="../theapostrophe-logo-kit/icon-white.png" width="300" height="300" alt="" decoding="async"></a>
+  <nav aria-label="Main navigation">
+    <ul>
+      <li><a href="../#series">series</a></li>
+      <!-- Remove hidden when Muses is restored on the home page. -->
+      <li hidden><a href="../#muses">muses</a></li>
+      <li><a href="../#about">about</a></li>
+      <li><a href="./" class="contact-chip on" aria-current="page">book now</a></li>
+    </ul>
+    <button id="menu-btn" type="button" aria-label="menu" aria-controls="menu" aria-expanded="false"><i></i><i></i></button>
+  </nav>
+</header>
+<div id="menu" aria-hidden="true" inert>
+  <div class="menu-inner">
+    <a href="../#series"><span class="num">’01</span>series</a>
+    <a href="../#muses" hidden><span class="num">’02</span>the muses</a>
+    <a href="../#about"><span class="num">’03</span>about</a>
+    <a href="./" aria-current="page"><span class="num">’04 —</span>book now</a>
+  </div>
+  <div class="menu-foot">every picture ends with ’</div>
+</div>
+<main class="booking-main">
+  <div class="booking-heading">
+    <span class="sec-kicker">’04 — book now</span>
+    <h1>Let’s create<br>something <em>’</em></h1>
+    <p>Share your idea, preferred date and location. we will discuss response timing when you connect.</p>
+  </div>
+  <div class="booking-layout">
+    <section class="inquiry" aria-labelledby="inquiry-title">
+      <div class="inquiry-heading"><h2 id="inquiry-title">Tell us about your project<span> ’</span></h2><p>Fields marked * are required.</p></div>
+      <form id="inquiry-form" action="mailto:contact@theapostrophe.media" method="post" enctype="text/plain">
+        <div class="form-grid">
+          <div class="field"><label for="name">Name <span>*</span></label><input id="name" name="Name" type="text" autocomplete="name" required></div>
+          <div class="field"><label for="email">Email <span>*</span></label><input id="email" name="Email" type="email" autocomplete="email" required></div>
+          <div class="field"><label for="phone">Phone <small>optional</small></label><input id="phone" name="Phone" type="tel" autocomplete="tel"></div>
+          <div class="field"><label for="service">Service type</label><select id="service" name="Service type"><option value="">Select a service</option><option>Portrait</option><option>Event</option><option>Studio session</option><option>Editorial-Street</option><option>Something else</option></select></div>
+          <div class="field"><label for="date">Preferred date</label><input id="date" name="Preferred date" type="date"></div>
+          <div class="field field-full"><label for="details">Project details <span>*</span></label><textarea id="details" name="Project details" rows="6" required placeholder="Share your ideas, location, or anything else you have in mind."></textarea></div>
+        </div>
+        <button class="send-button" type="submit">Send inquiry <em>’</em></button>
+        <p class="form-note">This opens your email app with your inquiry ready to send.</p>
+        <p id="form-status" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+    <aside class="booking-aside" aria-labelledby="other-ways">
+      <span class="sec-kicker">’ let’s connect</span>
+      <h2 id="other-ways">Prefer another <em>way?</em></h2>
+      <p>Have a question before you book? Reach out directly.</p>
+      <div class="aside-links">
+        <a href="mailto:contact@theapostrophe.media"><span>email</span>contact@theapostrophe.media <b>↗</b></a>
+        <div class="phone-item"><span>Call Us/Text Us</span><a href="sms:+13479741769" aria-label="Text The Apostrophe Media at (347) 974-1769">(347) 974-1769</a><a class="phone-call" href="tel:+13479741769" aria-label="Call The Apostrophe Media at (347) 974-1769">call ↗</a></div>
+        <a href="https://www.instagram.com/theapostrophemedia" target="_blank" rel="noopener noreferrer"><span>instagram</span>@theapostrophemedia <b>↗</b></a>
+      </div>
+      <p class="aside-note">Based in New York. Have a destination in mind? Include it in your inquiry to discuss travel and response timing.</p>
+    </aside>
+  </div>
+</main>
+<footer id="site-footer">
+  <span class="footer-copy">© 2026 the’apostrophe</span>
+  <a class="footer-wordmark" href="../#hero" aria-label="the’apostrophe home"><img class="footer-logo js-logo-wordmark" src="../theapostrophe-logo-kit/watermarks/watermark-wordmark-white.png" width="3000" height="488" alt="the’apostrophe" decoding="async"></a>
+  <div class="footer-tools"><button id="focus-btn" class="f-control" type="button">focus <em>’</em></button></div>
+</footer>
+<button id="focus-exit" type="button" aria-label="exit focus mode">exit focus <em>’</em></button>
+<script src="../assets/vendor/gsap.min.js?v=20261209-1"></script>
+<script src="../js/booking.js?v=20261209-3"></script>
+</body>
+</html>

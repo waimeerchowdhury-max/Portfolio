@@ -147,7 +147,6 @@ window.SITE_DATA = {
     stats: [
       { n: "07", label: "series" },
       { n: "34", label: "frames" },
-      { n: "05", label: "muses" },
       { n: "’1", label: "mark" }
     ]
   },

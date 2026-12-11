@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script>if (/^#(?:series|about)$/.test(location.hash)) document.documentElement.classList.add("skip-intro-for-section");</script>
 <title>The Apostrophe Media | New York Photographer</title>
 <meta name="description" content="The Apostrophe Media is Waimeer Chowdhury’s New York photography portfolio, featuring natural portraits, studio sessions, events, and street photography.">
 <meta name="robots" content="index, follow, max-image-preview:large">
@@ -67,8 +68,9 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&family=Space+Grotesk:wght@300..600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=20261022-1">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&family=Space+Grotesk:wght@300..600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&family=Space+Grotesk:wght@300..600&display=swap" rel="stylesheet"></noscript>
+<link rel="stylesheet" href="css/style.css?v=20261209-6">
 <noscript><style>[data-reveal]{opacity:1!important}</style></noscript>
 </head>
 <body>
@@ -95,7 +97,7 @@
 <div id="intro" aria-hidden="true">
   <div class="intro-frame">
     <div class="intro-lockup" role="img" aria-label="the’apostrophe">
-      <img class="intro-full-logo js-logo-wordmark" src="theapostrophe-logo-kit/no-tagline-ivory-transparent.png" width="6000" height="3023" alt="" decoding="async">
+      <img class="intro-full-logo js-logo-wordmark" src="assets/wordmark-1600.png" width="1600" height="806" alt="" decoding="async">
     </div>
   </div>
   <div class="intro-hint">click or press any key to skip</div>
@@ -109,9 +111,10 @@
   <nav>
     <ul>
       <li><a href="#series" data-scroll data-nav="series">series</a></li>
-      <li><a href="#muses" data-scroll data-nav="muses">muses</a></li>
+      <!-- Hidden for now; remove hidden to restore Muses navigation. -->
+      <li hidden><a href="#muses" data-scroll data-nav="muses">muses</a></li>
       <li><a href="#about" data-scroll data-nav="about">about</a></li>
-      <li><a href="#contact" class="contact-chip" data-scroll data-nav="contact">contact</a></li>
+      <li><a href="contact/" class="contact-chip" data-book-transition>book now</a></li>
     </ul>
     <button id="menu-btn" aria-label="menu" aria-expanded="false"><i></i><i></i></button>
   </nav>
@@ -121,9 +124,9 @@
 <div id="menu" aria-hidden="true">
   <div class="menu-inner">
     <a href="#series" data-scroll><span class="num">’01</span>series</a>
-    <a href="#muses" data-scroll><span class="num">’02</span>the muses</a>
+    <a href="#muses" data-scroll hidden><span class="num">’02</span>the muses</a>
     <a href="#about" data-scroll><span class="num">’03</span>about</a>
-    <a href="#contact" data-scroll><span class="num">’04</span>contact</a>
+    <a href="contact/" data-book-transition><span class="num">’04 —</span>book now</a>
   </div>
   <div class="menu-foot">every picture ends with ’</div>
 </div>
@@ -132,7 +135,7 @@
 <aside id="markers" aria-hidden="true">
   <button data-goto="hero" class="on"><i></i><span>hero</span></button>
   <button data-goto="series"><i></i><span>series</span></button>
-  <button data-goto="muses"><i></i><span>muses</span></button>
+  <button data-goto="muses" hidden><i></i><span>muses</span></button>
   <button data-goto="about"><i></i><span>about</span></button>
   <button data-goto="contact"><i></i><span>contact</span></button>
 </aside>
@@ -145,7 +148,7 @@
 
     <h1 class="hero-title">
       <span class="sr-only">The Apostrophe Media — New York portrait, event, studio, and street photography</span>
-      <img class="hero-full-logo js-logo-wordmark" src="theapostrophe-logo-kit/no-tagline-ivory-transparent.png" width="6000" height="3023" alt="" decoding="async">
+      <img class="hero-full-logo js-logo-wordmark" src="assets/wordmark-1600.png" width="1600" height="806" alt="" decoding="async" fetchpriority="high">
       <img class="hero-mark js-logo-icon" src="theapostrophe-logo-kit/icon-white.png" width="2048" height="2048" alt="" decoding="async">
     </h1>
 
@@ -156,8 +159,8 @@
     </div>
 
     <div class="hero-meta">
-      <span class="cap-series" id="cap-series"></span>
-      <span class="cap-who" id="cap-who"></span>
+      <span class="cap-series sr-only" id="cap-series"></span>
+      <span class="cap-who sr-only" id="cap-who"></span>
       <button class="hero-open" id="hero-open">open this series <em>’</em></button>
     </div>
 
@@ -177,7 +180,8 @@
   </section>
 
   <!-- ============ MUSES ============ -->
-  <section id="muses">
+  <!-- Remove hidden to restore the preserved Muses section. -->
+  <section id="muses" hidden>
     <div class="sec-head">
       <div data-reveal>
         <span class="sec-kicker">’02 — the muses</span>
@@ -213,6 +217,7 @@
       <div class="cb-frame" aria-hidden="true"></div>
       <img class="contact-mark js-logo-icon" src="theapostrophe-logo-kit/icon-white.png" width="300" height="300" alt="" aria-hidden="true" decoding="async">
       <h2 class="kicker">’04 — contact</h2>
+      <a class="booking-link" href="contact/" data-book-transition>book a session ’</a>
       <div class="contact-links">
         <div class="c-link" id="c-email"><span class="lab">email</span><span class="val">contact@theapostrophe.media</span><a class="hint" id="c-mail" href="mailto:contact@theapostrophe.media">send an email ’</a></div>
         <a class="c-link" id="c-ig" href="https://www.instagram.com/theapostrophemedia" target="_blank" rel="noopener noreferrer"><span class="lab">instagram</span><span class="val"></span><span class="hint">follow us ’</span></a>
@@ -241,7 +246,7 @@
     <div class="v-shade" aria-hidden="true"></div>
   </div>
   <div class="v-top">
-    <div class="v-title"><span class="t" id="v-title"></span><span class="c" id="v-count"></span></div>
+    <div class="v-title"><span class="t sr-only" id="v-title"></span><span class="c" id="v-count"></span></div>
     <div class="v-tools">
       <button id="v-play" aria-label="play slideshow"><span class="pp">▶</span> autoplay</button>
       <button id="v-close" aria-label="close">close ✕</button>
@@ -250,17 +255,18 @@
   <button class="v-arrow v-prev" id="v-prev" aria-label="previous">←</button>
   <button class="v-arrow v-next" id="v-next" aria-label="next">→</button>
   <div class="v-bottom">
-    <div class="v-caption"><span class="who" id="v-who"></span><span class="sub" id="v-sub"></span></div>
+    <div class="v-caption sr-only"><span class="who" id="v-who"></span><span class="sub" id="v-sub"></span></div>
     <div class="v-rail" id="v-rail"></div>
     <div class="v-progress"><i id="v-progress"></i></div>
   </div>
 </div>
 
-<script src="assets/vendor/gsap.min.js"></script>
-<script src="assets/vendor/ScrollTrigger.min.js"></script>
-<script src="assets/vendor/lenis.min.js"></script>
-<script src="js/sizes.js"></script>
-<script src="js/data.js?v=20261022-1"></script>
-<script src="js/main.js?v=20261016-6"></script>
+<script src="assets/vendor/gsap.min.js?v=20261209-1"></script>
+<script src="assets/vendor/ScrollTrigger.min.js?v=20261209-1"></script>
+<script src="assets/vendor/lenis.min.js?v=20261209-1"></script>
+<script src="js/sizes.js?v=20261209-1"></script>
+<script src="js/data.js?v=20261209-3"></script>
+<script src="js/main.js?v=20261209-6"></script>
+<script src="js/book-transition.js?v=20261209-2"></script>
 </body>
 </html>
