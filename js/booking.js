@@ -30,14 +30,33 @@
   });
   document.getElementById('focus-btn').addEventListener('click', function () { document.body.classList.add('focus-mode'); document.getElementById('focus-exit').focus(); });
   document.getElementById('focus-exit').addEventListener('click', function () { document.body.classList.remove('focus-mode'); document.getElementById('focus-btn').focus(); });
-  document.getElementById('inquiry-form').addEventListener('submit', function (event) {
+  var FORMSPREE_ENDPOINT = 'https://formspree.io/f/xbgyglzr';
+  var inquiryForm = document.getElementById('inquiry-form');
+  var formStatus = document.getElementById('form-status');
+  var formSuccess = document.getElementById('form-success');
+  inquiryForm.addEventListener('submit', function (event) {
     event.preventDefault();
     var form = event.currentTarget;
-    var values = new FormData(form);
-    var lines = [];
-    values.forEach(function (value, key) { lines.push(key + ': ' + (value || 'Not provided')); });
-    var mailto = 'mailto:contact@theapostrophe.media?subject=' + encodeURIComponent('Photography inquiry from ' + values.get('Name')) + '&body=' + encodeURIComponent(lines.join('\n'));
-    document.getElementById('form-status').textContent = 'Your email app should open with your inquiry. Please send the email there; it has not been sent yet. If nothing opens, email contact@theapostrophe.media directly.';
-    window.location.href = mailto;
+    var button = form.querySelector('.send-button');
+    var originalLabel = button.innerHTML;
+    formStatus.textContent = '';
+    button.disabled = true;
+    button.innerHTML = 'Sending…';
+    fetch(FORMSPREE_ENDPOINT, {
+      method: 'POST',
+      headers: { 'Accept': 'application/json' },
+      body: new FormData(form)
+    }).then(function (response) {
+      if (!response.ok) throw new Error('Submission failed with status ' + response.status);
+      return response.json().catch(function () { return {}; });
+    }).then(function () {
+      form.hidden = true;
+      formSuccess.hidden = false;
+      formSuccess.focus();
+    }).catch(function () {
+      button.disabled = false;
+      button.innerHTML = originalLabel;
+      formStatus.innerHTML = 'Something went wrong — please try again, or email <a href="mailto:contact@theapostrophe.media">contact@theapostrophe.media</a> directly.';
+    });
   });
 }());
