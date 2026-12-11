@@ -66,7 +66,7 @@ def make_frame(frame: str, filename: str, dimensions: list[int]) -> tuple[str, i
     luminance = bottom_right_luminance(source)
     watermark = BLACK if luminance >= 0.48 else WHITE
     watermark_color = "black" if watermark == BLACK else "white"
-    widths = sorted({640, 960, 1280, min(1600, source_width), min(2400, source_width)})
+    widths = sorted({400, 640, 960, 1280, min(1600, source_width), min(2400, source_width)})
 
     for target_width in widths:
         target_height = max(1, round(source_height * target_width / source_width))
@@ -81,7 +81,7 @@ def make_frame(frame: str, filename: str, dimensions: list[int]) -> tuple[str, i
             "(", str(watermark), "-resize", f"{mark_width}x", ")",
             "-gravity", "southeast", "-geometry", f"+{margin_x}+{margin_y}",
             "-compose", "over", "-composite", "-strip", "-define", "webp:method=6",
-            "-quality", "90", str(output),
+            "-quality", "80", str(output),
         ]
         environment = os.environ.copy()
         environment["MAGICK_THREAD_LIMIT"] = "2"

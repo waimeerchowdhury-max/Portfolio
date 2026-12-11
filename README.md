@@ -11,7 +11,7 @@ repository root; no build step or backend is required.
   full lockup fades while a separate white icon moves into the navigation.
   The Analog Nights frame is not in the hero; the Night series remains intact.
 - **Series:** all 34 active frames across the same seven chapters.
-- **Muses:** five named subjects and their complete photo reels.
+- **Muses:** temporarily hidden, with all five subjects and photo reels preserved. Remove `hidden` from the Muses section, navigation entries, and marker in `index.html` and `contact/index.html` to restore it.
 - **About:** copy remains editable in `js/data.js`.
 - **Contact:** `contact@theapostrophe.media` opens a mail link; Instagram links
   to `@theapostrophemedia`.
@@ -22,15 +22,16 @@ The hero keeps `park-4` as the Dusk Wanderer feature. City Noir credits Umair;
 
 ## Branding assets
 
-The intro and hero lockup use
-`theapostrophe-logo-kit/no-tagline-ivory-transparent.png`, which retains the
-golden apostrophe. Standalone marks (favicon, navigation, contact, and the
+The intro and hero lockup use the optimized `assets/wordmark-1600.png`, generated from
+`theapostrophe-logo-kit/no-tagline-ivory-transparent.png` and retaining the
+golden apostrophe. The original remains unchanged. Standalone marks (favicon, navigation, contact, and the
 scroll handoff) use `theapostrophe-logo-kit/icon-white.png`. The footer uses
 `theapostrophe-logo-kit/watermarks/watermark-wordmark-white.png`.
 
 Photo pages use responsive, watermarked WebP renditions from:
 
 ```text
+assets/img/watermarked/<frame-id>-400.webp
 assets/img/watermarked/<frame-id>-640.webp
 assets/img/watermarked/<frame-id>-960.webp
 assets/img/watermarked/<frame-id>-1280.webp
@@ -46,7 +47,7 @@ photo renditions after changing the active image manifest, run:
 python3 scripts/generate_watermarked.py
 ```
 
-The script requires Node.js and ImageMagick (`convert` and `identify`); it reads
+The script encodes at WebP quality 80 and requires Node.js and ImageMagick (`convert` and `identify`); it reads
 `js/data.js` and `js/sizes.js` and does not modify source uploads.
 
 ## Editing and local preview
@@ -69,3 +70,20 @@ The site disables image dragging and the context menu on displayed photos and
 logo images as lightweight deterrents, not copy protection. Screenshots, direct
 image URLs, source inspection, and browser tools can still save or reproduce
 images. `prefers-reduced-motion` is respected.
+
+## Booking page draft
+
+The static booking page is at `contact/`. Its form currently prepares an email
+in the visitor's mail app; it does not send or store submissions itself. A
+working mail app is required and visitors must send the draft themselves. For
+direct delivery, connect a form backend before publishing. Confirm response-time and travel policies before launch.
+
+## Static asset caching
+
+The production site is served by GitHub Pages, which does not support custom
+response headers from repository configuration. The one-year immutable cache
+policy therefore requires a CDN or hosting layer that supports custom headers;
+this repository alone cannot change the response. If configured there, set
+`Cache-Control: public, max-age=31536000, immutable` only for versioned static
+assets, and change their URL version whenever their content changes. Do not
+apply that policy to HTML or unversioned image URLs.
