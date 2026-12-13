@@ -796,32 +796,61 @@
   });
   (function swipeAndHold() {
     var stage = $(".v-stage"), sx = 0, sy = 0, down = false, pointerId, started;
-    function release(e, cancelled) {
-      if (!down || (e.pointerId !== undefined && e.pointerId !== pointerId)) return;
+    function start(x, y, id) {
+      down = true; pointerId = id; sx = x; sy = y; started = performance.now();
+      V.holding = true;
+      if (V.pb) V.pb.pause();
+    }
+    function finish(x, y, id, cancelled) {
+      if (!down || (id !== undefined && id !== pointerId)) return;
       down = false;
       V.holding = false;
       if (V.pb && V.playing && V.open) V.pb.resume();
       if (cancelled) return;
-      var dx = e.clientX - sx, dy = e.clientY - sy;
+      var dx = x - sx, dy = y - sy;
       var swiped = Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy);
+      var held = performance.now() - started >= 250;
       if (swiped) vStep(dx < 0 ? 1 : -1);
-      if (swiped || performance.now() - started >= 250) {
+      if (swiped || held) {
         suppressViewerClick = true;
         setTimeout(function () { suppressViewerClick = false; }, 400);
+      } else if (id === "touch") {
+        /* touchstart is cancelled below, so preserve the normal tap action here */
+        suppressViewerClick = true;
+        setTimeout(function () { suppressViewerClick = false; }, 400);
+        if (V.mode === "reel") vStep(1); else closeViewer();
       }
     }
+    /* Prevent iOS callouts and Android long-press selection while retaining
+       tap and swipe behavior through the touchend path below. */
+    stage.addEventListener("touchstart", function (e) {
+      if (!V.open || !e.touches || e.touches.length !== 1) return;
+      e.preventDefault();
+      var touch = e.touches[0];
+      start(touch.clientX, touch.clientY, "touch");
+    }, { passive: false });
+    stage.addEventListener("touchend", function (e) {
+      if (pointerId !== "touch" || !e.changedTouches || !e.changedTouches.length) return;
+      var touch = e.changedTouches[0];
+      finish(touch.clientX, touch.clientY, "touch", false);
+    }, { passive: false });
+    stage.addEventListener("touchcancel", function () {
+      if (pointerId === "touch") finish(sx, sy, "touch", true);
+    }, { passive: false });
     stage.addEventListener("pointerdown", function (e) {
-      if (!e.isPrimary || (e.pointerType === "mouse" && e.button !== 0)) return;
-      down = true; pointerId = e.pointerId; sx = e.clientX; sy = e.clientY; started = performance.now();
-      V.holding = true;
-      if (V.pb) V.pb.pause();
+      if (!e.isPrimary || e.pointerType === "touch" || (e.pointerType === "mouse" && e.button !== 0)) return;
+      start(e.clientX, e.clientY, e.pointerId);
     });
-    addEventListener("pointerup", function (e) { release(e, false); });
-    addEventListener("pointercancel", function (e) { release(e, true); });
+    addEventListener("pointerup", function (e) {
+      if (e.pointerType !== "touch") finish(e.clientX, e.clientY, e.pointerId, false);
+    });
+    addEventListener("pointercancel", function (e) {
+      if (e.pointerType !== "touch") finish(e.clientX, e.clientY, e.pointerId, true);
+    });
     stage.addEventListener("pointerleave", function (e) {
-      if (e.pointerType === "mouse") release(e, true);
+      if (e.pointerType === "mouse") finish(e.clientX, e.clientY, e.pointerId, true);
     });
-    addEventListener("blur", function () { release({}, true); });
+    addEventListener("blur", function () { finish(sx, sy, pointerId, true); });
   })();
 
   /* ---------- 09 · focus shortcuts ---------- */
