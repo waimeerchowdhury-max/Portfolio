@@ -318,8 +318,15 @@ section{position:relative;padding:clamp(58px,7.5vh,92px) var(--pad)}
 .strip{
   display:flex;gap:13px;overflow-x:auto;padding:2px 2px 14px;
   scrollbar-width:none;-ms-overflow-style:none;-webkit-overflow-scrolling:touch;
-  user-select:none;-webkit-user-select:none;cursor:grab;
+  user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;cursor:grab;
   overscroll-behavior-x:contain;
+}
+.strip,.strip figure,.strip img,
+.person-card,.person-photo,.person-photo img,
+.v-stage,.v-frame,.v-frame img,.v-rail,.v-rail button,.v-rail img{
+  -webkit-touch-callout:none;
+  -webkit-user-select:none;
+  user-select:none;
 }
 /* Phones/tablets: the browser owns the horizontal pan, so the gesture runs on
    the compositor with native momentum instead of fighting the scripted drag.

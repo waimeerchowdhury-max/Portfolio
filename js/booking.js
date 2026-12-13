@@ -63,12 +63,21 @@
     return date.getFullYear() + '-' + (month < 10 ? '0' : '') + month + '-' + (day < 10 ? '0' : '') + day;
   }
 
-  if (dateInput) {
+  function setDateRange() {
     var today = new Date();
+    var todayValue = dateInputValue(today);
     var maxDate = new Date(today.getFullYear(), today.getMonth(), today.getDate());
     maxDate.setFullYear(maxDate.getFullYear() + 1);
-    dateInput.min = dateInputValue(today);
-    dateInput.max = dateInputValue(maxDate);
+    var maxValue = dateInputValue(maxDate);
+    dateInput.min = todayValue;
+    dateInput.max = maxValue;
+    dateInput.setAttribute('min', todayValue);
+    dateInput.setAttribute('max', maxValue);
+  }
+
+  if (dateInput) {
+    setDateRange();
+    dateInput.addEventListener('focus', setDateRange);
   }
 
   inquiryForm.addEventListener('submit', function (event) {
@@ -76,6 +85,17 @@
     var form = event.currentTarget;
     var button = form.querySelector('.send-button');
     var originalLabel = button.innerHTML;
+    var phoneDigits = phoneInput ? phoneInput.value.replace(/[^0-9]/g, '').length : 0;
+    if (phoneInput && phoneDigits !== 11) {
+      formStatus.textContent = 'Please enter an 11-digit phone number.';
+      phoneInput.focus();
+      return;
+    }
+    if (dateInput && dateInput.value && (dateInput.value < dateInput.min || dateInput.value > dateInput.max)) {
+      formStatus.textContent = 'Please choose a date within the next 12 months.';
+      dateInput.focus();
+      return;
+    }
     formStatus.textContent = '';
     button.disabled = true;
     button.innerHTML = 'Sending…';
