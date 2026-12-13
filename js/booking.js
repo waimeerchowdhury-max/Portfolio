@@ -34,6 +34,43 @@
   var inquiryForm = document.getElementById('inquiry-form');
   var formStatus = document.getElementById('form-status');
   var formSuccess = document.getElementById('form-success');
+  var phoneInput = document.getElementById('phone');
+  var dateInput = document.getElementById('date');
+
+  function sanitizePhone(value) {
+    var hasLeadingPlus = value.charAt(0) === '+';
+    var cleaned = value.replace(/[^\d ()-]/g, '');
+    return (hasLeadingPlus ? '+' : '') + cleaned;
+  }
+
+  if (phoneInput) {
+    phoneInput.addEventListener('input', function () {
+      var original = this.value;
+      var cleaned = sanitizePhone(original);
+      if (cleaned === original) return;
+      var cursor = this.selectionStart;
+      var cleanedBeforeCursor = sanitizePhone(original.slice(0, cursor));
+      this.value = cleaned;
+      if (typeof cursor === 'number') {
+        this.setSelectionRange(cleanedBeforeCursor.length, cleanedBeforeCursor.length);
+      }
+    });
+  }
+
+  function dateInputValue(date) {
+    var month = date.getMonth() + 1;
+    var day = date.getDate();
+    return date.getFullYear() + '-' + (month < 10 ? '0' : '') + month + '-' + (day < 10 ? '0' : '') + day;
+  }
+
+  if (dateInput) {
+    var today = new Date();
+    var maxDate = new Date(today.getFullYear(), today.getMonth(), today.getDate());
+    maxDate.setFullYear(maxDate.getFullYear() + 1);
+    dateInput.min = dateInputValue(today);
+    dateInput.max = dateInputValue(maxDate);
+  }
+
   inquiryForm.addEventListener('submit', function (event) {
     event.preventDefault();
     var form = event.currentTarget;
