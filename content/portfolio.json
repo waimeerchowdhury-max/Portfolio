@@ -1,0 +1,181 @@
+{
+  "hero": {
+    "headline": "The Apostrophe Media — New York portrait, event, studio, and street photography",
+    "subhead": "a portfolio by Waimeer Chowdhury",
+    "slides": [
+      {
+        "image": "assets/img/watermarked/studio-2-640.webp",
+        "series": "studio",
+        "position": "50% 34%",
+        "alt": "The Studio Sessions featuring Umair — hero image"
+      },
+      {
+        "image": "assets/img/watermarked/spidy-1-640.webp",
+        "series": "spidy",
+        "position": "50% 40%",
+        "alt": "Spider-Verse featuring Umair — hero image"
+      },
+      {
+        "image": "assets/img/watermarked/noir-3-640.webp",
+        "series": "noir",
+        "position": "54% 42%",
+        "alt": "City Noir featuring Umair — hero image"
+      },
+      {
+        "image": "assets/img/watermarked/park-4-640.webp",
+        "series": "park",
+        "position": "50% 53%",
+        "alt": "Dusk Wanderer featuring Hasib — hero image"
+      },
+      {
+        "image": "assets/img/watermarked/night-1-640.webp",
+        "series": "night",
+        "position": "50% 38%",
+        "alt": "Streetlight Stories featuring Moskayet — hero image"
+      }
+    ]
+  },
+  "series": [
+    {
+      "id": "studio",
+      "title": "The Studio Sessions",
+      "person": "Umair",
+      "position": "50% 38%",
+      "images": [
+        { "image": "assets/img/watermarked/studio-1-640.webp", "alt": "The Studio Sessions featuring Umair — frame 1" },
+        { "image": "assets/img/watermarked/studio-2-640.webp", "alt": "The Studio Sessions featuring Umair — frame 2" },
+        { "image": "assets/img/watermarked/studio-3-640.webp", "alt": "The Studio Sessions featuring Umair — frame 3" },
+        { "image": "assets/img/watermarked/studio-4-640.webp", "alt": "The Studio Sessions featuring Umair — frame 4" },
+        { "image": "assets/img/watermarked/studio-5-640.webp", "alt": "The Studio Sessions featuring Umair — frame 5" }
+      ]
+    },
+    {
+      "id": "spidy",
+      "title": "Spider-Verse",
+      "person": "Umair",
+      "position": "50% 42%",
+      "images": [
+        { "image": "assets/img/watermarked/spidy-1-640.webp", "alt": "Spider-Verse featuring Umair — frame 1" },
+        { "image": "assets/img/watermarked/spidy-2-640.webp", "alt": "Spider-Verse featuring Umair — frame 2" }
+      ]
+    },
+    {
+      "id": "noir",
+      "title": "City Noir",
+      "person": "Umair",
+      "position": "50% 45%",
+      "images": [
+        { "image": "assets/img/watermarked/noir-1-640.webp", "alt": "City Noir featuring Umair — frame 1" },
+        { "image": "assets/img/watermarked/noir-2-640.webp", "alt": "City Noir featuring Umair — frame 2" },
+        { "image": "assets/img/watermarked/noir-3-640.webp", "alt": "City Noir featuring Umair — frame 3" },
+        { "image": "assets/img/watermarked/noir-4-640.webp", "alt": "City Noir featuring Umair — frame 4" },
+        { "image": "assets/img/watermarked/noir-5-640.webp", "alt": "City Noir featuring Umair — frame 5" },
+        { "image": "assets/img/watermarked/noir-6-640.webp", "alt": "City Noir featuring Umair — frame 6" }
+      ]
+    },
+    {
+      "id": "stone",
+      "title": "Stone & Light",
+      "person": "Waimeer",
+      "position": "50% 50%",
+      "images": [
+        { "image": "assets/img/watermarked/stone-2-640.webp", "alt": "Stone & Light featuring Waimeer — frame 1" },
+        { "image": "assets/img/watermarked/stone-4-640.webp", "alt": "Stone & Light featuring Waimeer — frame 2" },
+        { "image": "assets/img/watermarked/stone-5-640.webp", "alt": "Stone & Light featuring Waimeer — frame 3" },
+        { "image": "assets/img/watermarked/stone-6-640.webp", "alt": "Stone & Light featuring Waimeer — frame 4" },
+        { "image": "assets/img/watermarked/stone-7-640.webp", "alt": "Stone & Light featuring Waimeer — frame 5" },
+        { "image": "assets/img/watermarked/stone-10-640.webp", "alt": "Stone & Light featuring Waimeer — frame 6" },
+        { "image": "assets/img/watermarked/stone-11-640.webp", "alt": "Stone & Light featuring Waimeer — frame 7" },
+        { "image": "assets/img/watermarked/stone-13-640.webp", "alt": "Stone & Light featuring Waimeer — frame 8" },
+        { "image": "assets/img/watermarked/stone-14-640.webp", "alt": "Stone & Light featuring Waimeer — frame 9" },
+        { "image": "assets/img/watermarked/stone-17-640.webp", "alt": "Stone & Light featuring Waimeer — frame 10" }
+      ]
+    },
+    {
+      "id": "hasib",
+      "title": "Analog Nights",
+      "person": "Hasib",
+      "position": "50% 30%",
+      "images": [
+        { "image": "assets/img/watermarked/hasib-1-640.webp", "alt": "Analog Nights featuring Hasib — frame 1" },
+        { "image": "assets/img/watermarked/hasib-2-640.webp", "alt": "Analog Nights featuring Hasib — frame 2" },
+        { "image": "assets/img/watermarked/hasib-3-640.webp", "alt": "Analog Nights featuring Hasib — frame 3" }
+      ]
+    },
+    {
+      "id": "park",
+      "title": "Dusk Wanderer",
+      "person": "Ahanaf",
+      "position": "50% 55%",
+      "images": [
+        { "image": "assets/img/watermarked/park-1-640.webp", "alt": "Dusk Wanderer featuring Ahanaf — frame 1" },
+        { "image": "assets/img/watermarked/park-2-640.webp", "alt": "Dusk Wanderer featuring Ahanaf — frame 2" },
+        { "image": "assets/img/watermarked/park-3-640.webp", "alt": "Dusk Wanderer featuring Ahanaf — frame 3" },
+        { "image": "assets/img/watermarked/park-4-640.webp", "alt": "Dusk Wanderer featuring Hasib — frame 4", "credit": "Hasib" },
+        { "image": "assets/img/watermarked/park-5-640.webp", "alt": "Dusk Wanderer featuring Ahanaf — frame 5" },
+        { "image": "assets/img/watermarked/park-6-640.webp", "alt": "Dusk Wanderer featuring Ahanaf — frame 6" }
+      ]
+    },
+    {
+      "id": "night",
+      "title": "Streetlight Stories",
+      "person": "Moskayet",
+      "position": "50% 40%",
+      "images": [
+        { "image": "assets/img/watermarked/night-1-640.webp", "alt": "Streetlight Stories featuring Moskayet — frame 1" },
+        { "image": "assets/img/watermarked/night-2-640.webp", "alt": "Streetlight Stories featuring Moskayet — frame 2" }
+      ]
+    }
+  ],
+  "persons": [
+    { "name": "Umair", "image": "assets/img/watermarked/noir-2-640.webp" },
+    { "name": "Hasib", "image": "assets/img/watermarked/hasib-1-640.webp" },
+    { "name": "Moskayet", "image": "assets/img/watermarked/night-1-640.webp" },
+    { "name": "Ahanaf", "image": "assets/img/watermarked/park-6-640.webp" },
+    { "name": "Waimeer", "image": "assets/img/watermarked/stone-13-640.webp", "owner": true }
+  ],
+  "about": {
+    "lead": "",
+    "portrait": {
+      "image": "assets/img/watermarked/stone-5-640.webp",
+      "position": "50% 48%",
+      "alt": "Waimeer Chowdhury — portrait"
+    },
+    "paragraphs": [
+      "Hi, my name is Waimeer Chowdhury an independent photographer based in New York and this is my working portfolio.",
+      "I treat photography as my creative outlet and like to take unposed pictures that feel natural and real. I focus on personal portraits, studio shoots and events.",
+      "Whether I’m photographing everyday life or exploring a creative portrait, I want each image to feel honest and natural. Additionally setting mood and theme based on clients choice and preference.",
+      "Every session starts with a conversation about ideas, frames and emotion. By setting the target it helps me provide a better result where both sides are comfortable. Whether it is me or my partner (Umair) our aim is to create photographs worth returning to years later bringing back the memories of the moment the picture was taken."
+    ],
+    "signoff": "Waimeer Chowdhury",
+    "stats": [
+      { "value": "07", "label": "series" },
+      { "value": "34", "label": "frames" },
+      { "value": "’1", "label": "mark" }
+    ]
+  },
+  "booking": {
+    "headingLine1": "Let’s create",
+    "headingLine2": "something",
+    "subhead": "Share your idea, preferred date and location. We will discuss response timing when you connect.",
+    "inquiryTitle": "Tell us about your project",
+    "requiredNote": "Fields marked * are required.",
+    "detailsPlaceholder": "Share your ideas, location, or anything else you have in mind.",
+    "confirmationTitle": "Thanks — your inquiry is in.",
+    "confirmationText": "I’ll get back to you within 1-2 business days.",
+    "asideKicker": "’ let’s connect",
+    "asideTitle": "Prefer another way?",
+    "asideText": "Have a question before you book? Reach out directly.",
+    "asideNote": "Based in New York. Have a destination in mind? Include it in your inquiry to discuss travel and response timing."
+  },
+  "contact": {
+    "email": "contact@theapostrophe.media",
+    "instagram": "@theapostrophemedia",
+    "instagramUrl": "https://www.instagram.com/theapostrophemedia",
+    "location": "New York, NY"
+  },
+  "footer": {
+    "copyright": "© 2026 the’apostrophe",
+    "basedIn": "New York, NY"
+  }
+}

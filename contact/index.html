@@ -49,12 +49,12 @@
 <main class="booking-main">
   <div class="booking-heading">
     <span class="sec-kicker">’03 — book now</span>
-    <h1>Let’s create<br>something <em>’</em></h1>
-    <p>Share your idea, preferred date and location. We will discuss response timing when you connect.</p>
+    <h1><span id="booking-heading-line-1">Let’s create</span><br><span id="booking-heading-line-2">something</span> <em>’</em></h1>
+    <p id="booking-subhead">Share your idea, preferred date and location. We will discuss response timing when you connect.</p>
   </div>
   <div class="booking-layout">
     <section class="inquiry" aria-labelledby="inquiry-title">
-      <div class="inquiry-heading"><h2 id="inquiry-title">Tell us about your project<span> ’</span></h2><p>Fields marked * are required.</p></div>
+      <div class="inquiry-heading"><h2 id="inquiry-title">Tell us about your project<span> ’</span></h2><p id="required-note">Fields marked * are required.</p></div>
       <form id="inquiry-form" action="https://formspree.io/f/xbgyglzr" method="post">
         <div class="form-grid">
           <div class="field"><label for="name">Name <span>*</span></label><input id="name" name="Name" type="text" autocomplete="name" required></div>
@@ -69,30 +69,31 @@
       </form>
       <div id="form-success" class="form-success" tabindex="-1" hidden>
         <span class="form-success-mark" aria-hidden="true">’</span>
-        <p class="form-success-title">Thanks — your inquiry is in.</p>
-        <p class="form-success-text">I’ll get back to you within 1-2 business days.</p>
+        <p class="form-success-title" id="form-success-title">Thanks — your inquiry is in.</p>
+        <p class="form-success-text" id="form-success-text">I’ll get back to you within 1-2 business days.</p>
       </div>
     </section>
     <aside class="booking-aside" aria-labelledby="other-ways">
-      <span class="sec-kicker">’ let’s connect</span>
-      <h2 id="other-ways">Prefer another <em>way?</em></h2>
-      <p>Have a question before you book? Reach out directly.</p>
+      <span class="sec-kicker" id="booking-aside-kicker">’ let’s connect</span>
+      <h2 id="other-ways">Prefer another way?</h2>
+      <p id="booking-aside-text">Have a question before you book? Reach out directly.</p>
       <div class="aside-links">
-        <a href="mailto:contact@theapostrophe.media"><span>email</span>contact@theapostrophe.media <span class="external-arrow" aria-hidden="true"><svg viewBox="0 0 16 16" focusable="false"><path d="M4 12 12 4M6 4h6v6"></path></svg></span></a>
+        <a id="booking-email" href="mailto:contact@theapostrophe.media"><span class="aside-label">email</span><span id="booking-email-value">contact@theapostrophe.media</span> <span class="external-arrow" aria-hidden="true"><svg viewBox="0 0 16 16" focusable="false"><path d="M4 12 12 4M6 4h6v6"></path></svg></span></a>
         <div class="phone-item"><span>Call Us/Text Us</span><a href="sms:+13479741769" aria-label="Text The Apostrophe Media at (347) 974-1769">(347) 974-1769</a><a class="phone-text" href="sms:+13479741769" aria-label="Text The Apostrophe Media at (347) 974-1769">text</a><a class="phone-call" href="tel:+13479741769" aria-label="Call The Apostrophe Media at (347) 974-1769">call <span class="external-arrow" aria-hidden="true"><svg viewBox="0 0 16 16" focusable="false"><path d="M4 12 12 4M6 4h6v6"></path></svg></span></a></div>
-        <a href="https://www.instagram.com/theapostrophemedia" target="_blank" rel="noopener noreferrer"><span>instagram</span>@theapostrophemedia <span class="external-arrow" aria-hidden="true"><svg viewBox="0 0 16 16" focusable="false"><path d="M4 12 12 4M6 4h6v6"></path></svg></span></a>
+        <a id="booking-instagram" href="https://www.instagram.com/theapostrophemedia" target="_blank" rel="noopener noreferrer"><span class="aside-label">instagram</span><span id="booking-instagram-value">@theapostrophemedia</span> <span class="external-arrow" aria-hidden="true"><svg viewBox="0 0 16 16" focusable="false"><path d="M4 12 12 4M6 4h6v6"></path></svg></span></a>
       </div>
-      <p class="aside-note">Based in New York. Have a destination in mind? Include it in your inquiry to discuss travel and response timing.</p>
+      <p class="aside-note" id="booking-aside-note">Based in New York. Have a destination in mind? Include it in your inquiry to discuss travel and response timing.</p>
     </aside>
   </div>
 </main>
 <footer id="site-footer">
-  <span class="footer-copy">© 2026 the’apostrophe</span>
+  <span class="footer-copy" id="footer-copy">© 2026 the’apostrophe</span>
   <a class="footer-wordmark" href="../#hero" aria-label="the’apostrophe home"><img class="footer-logo js-logo-wordmark" src="../theapostrophe-logo-kit/watermarks/watermark-wordmark-white.png" width="3000" height="488" alt="the’apostrophe" decoding="async"></a>
   <div class="footer-tools"><button id="focus-btn" class="f-control" type="button">focus <em>’</em></button></div>
 </footer>
 <button id="focus-exit" type="button" aria-label="exit focus mode">exit focus <em>’</em></button>
 <script src="../assets/vendor/gsap.min.js?v=20261209-1"></script>
-<script src="../js/booking.js?v=20261211-3"></script>
+<script src="../js/data.js?v=20261209-3"></script>
+<script src="../js/content-loader.js?v=20261211-1"></script>
 </body>
 </html>

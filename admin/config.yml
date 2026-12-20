@@ -1,0 +1,216 @@
+backend:
+  name: github
+  repo: waimeerchowdhury-max/Portfolio
+  branch: main
+  base_url: https://theapostrophe.media/admin/oauth
+  auth_endpoint: auth
+  auth_methods: [oauth]
+  site_domain: theapostrophe.media
+
+media_folder: assets/img/watermarked
+public_folder: /assets/img/watermarked
+
+collections:
+  - name: portfolio
+    label: Portfolio Content
+    description: Manage the public portfolio content, images, and copy.
+    files:
+      - name: site
+        label: Site Content
+        file: content/portfolio.json
+        format: json
+        fields:
+          - name: hero
+            label: Home Hero
+            widget: object
+            fields:
+              - name: headline
+                label: Hero Headline
+                widget: string
+              - name: subhead
+                label: Hero Subhead
+                widget: string
+              - name: slides
+                label: Hero Slides
+                widget: list
+                fields:
+                  - name: image
+                    label: Hero Image
+                    widget: image
+                  - name: series
+                    label: Series ID
+                    widget: string
+                  - name: position
+                    label: Image Position
+                    widget: string
+                    hint: Optional focal point, for example 50% 40%.
+                    required: false
+                  - name: alt
+                    label: Hero Image Alt Text
+                    widget: string
+
+          - name: series
+            label: Portfolio Series
+            widget: list
+            fields:
+              - name: id
+                label: Series ID
+                widget: string
+                hint: Keep this internal ID unchanged unless the site code is updated too.
+              - name: title
+                label: Series Title
+                widget: string
+              - name: person
+                label: Default Featured Person
+                widget: string
+              - name: position
+                label: Series Image Position
+                widget: string
+                required: false
+              - name: images
+                label: Series Images
+                widget: list
+                allow_add: true
+                allow_remove: true
+                allow_reorder: true
+                hint: Drag to reorder. Add, remove, or select an image, then edit its alt text.
+                fields:
+                  - name: image
+                    label: Image
+                    widget: image
+                  - name: alt
+                    label: Image Alt Text
+                    widget: string
+                  - name: credit
+                    label: Image Credit Override
+                    widget: string
+                    required: false
+
+          - name: persons
+            label: Featured People
+            widget: list
+            required: false
+            fields:
+              - name: name
+                label: Person Name
+                widget: string
+              - name: image
+                label: Portrait Image
+                widget: image
+              - name: owner
+                label: Portfolio Owner
+                widget: boolean
+                required: false
+
+          - name: about
+            label: About Page
+            widget: object
+            fields:
+              - name: lead
+                label: About Lead
+                widget: text
+                required: false
+              - name: portrait
+                label: About Portrait
+                widget: object
+                fields:
+                  - name: image
+                    label: Portrait Image
+                    widget: image
+                  - name: position
+                    label: Portrait Image Position
+                    widget: string
+                    required: false
+                  - name: alt
+                    label: Portrait Alt Text
+                    widget: string
+              - name: paragraphs
+                label: About Bio Text
+                widget: list
+                field:
+                  label: Paragraph
+                  name: paragraph
+                  widget: text
+              - name: signoff
+                label: About Signoff
+                widget: string
+              - name: stats
+                label: About Stats
+                widget: list
+                fields:
+                  - name: value
+                    label: Stat Value
+                    widget: string
+                  - name: label
+                    label: Stat Label
+                    widget: string
+
+          - name: booking
+            label: Book Now Page
+            widget: object
+            fields:
+              - name: headingLine1
+                label: Book Now Heading — First Line
+                widget: string
+              - name: headingLine2
+                label: Book Now Heading — Second Line
+                widget: string
+              - name: subhead
+                label: Book Now Subhead
+                widget: text
+              - name: inquiryTitle
+                label: Inquiry Form Heading
+                widget: string
+              - name: requiredNote
+                label: Required Fields Note
+                widget: string
+              - name: detailsPlaceholder
+                label: Project Details Placeholder
+                widget: string
+              - name: confirmationTitle
+                label: Submission Confirmation Heading
+                widget: string
+              - name: confirmationText
+                label: Submission Confirmation Text
+                widget: string
+              - name: asideKicker
+                label: Contact Aside Kicker
+                widget: string
+              - name: asideTitle
+                label: Contact Aside Heading
+                widget: string
+              - name: asideText
+                label: Contact Aside Intro
+                widget: string
+              - name: asideNote
+                label: Contact Aside Note
+                widget: text
+
+          - name: contact
+            label: Contact Details
+            widget: object
+            fields:
+              - name: email
+                label: Contact Email
+                widget: string
+              - name: instagram
+                label: Instagram Handle
+                widget: string
+              - name: instagramUrl
+                label: Instagram URL
+                widget: string
+              - name: location
+                label: Contact Location
+                widget: string
+
+          - name: footer
+            label: Footer Content
+            widget: object
+            fields:
+              - name: copyright
+                label: Footer Copyright Text
+                widget: string
+              - name: basedIn
+                label: Footer Based In
+                widget: string
+                hint: This controls the visible “based in” location on the home contact card and contact details.

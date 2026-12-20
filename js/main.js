@@ -25,7 +25,22 @@
   var hasST = hasGSAP && typeof window.ScrollTrigger !== "undefined";
   var SIZES = window.IMG_SIZES || {};
   var PHOTO_DIR = "assets/img/watermarked/";
-  function imageWidths(id) {
+  function imageId(ref) {
+    var value = String(ref || "");
+    var filename = value.split("?")[0].split("/").pop();
+    var candidate = filename.replace(/\.[^.]+$/, "").replace(/-(400|640|960|1280|1600|2400)$/, "");
+    return SIZES[value] ? value : (SIZES[candidate] ? candidate : null);
+  }
+  function directImageUrl(ref) {
+    var value = String(ref || "");
+    if (/^(?:https?:|data:|\/)/i.test(value)) return value;
+    if (value.indexOf("/") >= 0) return value;
+    return PHOTO_DIR + value;
+  }
+  function imageSize(ref) { return SIZES[imageId(ref)] || [1200, 1600]; }
+  function imageWidths(ref) {
+    var id = imageId(ref);
+    if (!id) return [];
     var sourceWidth = (SIZES[id] || [1600, 1067])[0];
     var maxWidth = Math.min(2400, sourceWidth);
     return [400, 640, 960, 1280, 1600, maxWidth].filter(function (width, i, all) {
@@ -33,16 +48,18 @@
     });
   }
   function photoUrl(id, width) { return PHOTO_DIR + id + "-" + width + ".webp"; }
-  function photoSrcset(id) {
-    return imageWidths(id).map(function (width) { return photoUrl(id, width) + " " + width + "w"; }).join(", ");
+  function photoSrcset(ref) {
+    var id = imageId(ref);
+    var widths = imageWidths(ref);
+    return id ? widths.map(function (width) { return photoUrl(id, width) + " " + width + "w"; }).join(", ") : directImageUrl(ref) + " 1x";
   }
-  function largestPhoto(id) {
-    var widths = imageWidths(id);
-    return photoUrl(id, widths[widths.length - 1]);
+  function largestPhoto(ref) {
+    var id = imageId(ref), widths = imageWidths(ref);
+    return id ? photoUrl(id, widths[widths.length - 1]) : directImageUrl(ref);
   }
-  var thumb = function (id) { return photoUrl(id, 640); };
-  var full = function (id) { return largestPhoto(id); };
-  var heroSrc = function (id) { return largestPhoto(id); };
+  var thumb = function (ref) { return imageId(ref) ? photoUrl(imageId(ref), 640) : directImageUrl(ref); };
+  var full = function (ref) { return largestPhoto(ref); };
+  var heroSrc = function (ref) { return largestPhoto(ref); };
   var pad = function (n) { return String(n).padStart(2, "0"); };
   var FADE_DUR = 0.35;
   var FADE_EASE = "power2.out";
@@ -58,16 +75,19 @@
     return names;
   }
   function ownerOf(s, id) { return (s.credit && s.credit[id]) || s.person; }
+  function altOf(s, id, index) {
+    return (s.alts && s.alts[index]) || s.title + " featuring " + ownerOf(s, id) + " — frame " + (index + 1);
+  }
   function reelOf(s) {
     return s.imgs.map(function (id, k) {
-      return { id: id, title: s.title, person: ownerOf(s, id), n: k + 1, seriesId: s.id };
+      return { id: id, alt: altOf(s, id, k), title: s.title, person: ownerOf(s, id), n: k + 1, seriesId: s.id };
     });
   }
   function framesForPerson(name) {
     var out = [];
     (D.series || []).forEach(function (s) {
       s.imgs.forEach(function (id, i) {
-        if (ownerOf(s, id) === name) out.push({ id: id, title: s.title, person: name, n: i + 1, seriesId: s.id });
+        if (ownerOf(s, id) === name) out.push({ id: id, alt: altOf(s, id, i), title: s.title, person: name, n: i + 1, seriesId: s.id });
       });
     });
     return out;
@@ -88,16 +108,22 @@
 
   if (hasGSAP && hasST) { gsap.registerPlugin(ScrollTrigger); }
 
+  var heroContent = D.hero || {};
+  var heroHeadline = $("#hero-headline");
+  var heroSub = $("#hero-sub");
+  if (heroHeadline && heroContent.headline) heroHeadline.textContent = heroContent.headline;
+  if (heroSub && heroContent.subhead) heroSub.textContent = heroContent.subhead;
+
   /* ---------- 01 · build DOM ---------- */
   /* hero slides + dots */
   (D.heroSlides || []).forEach(function (s, i) {
     var ser = seriesById[s.series] || {};
     var d = document.createElement("div");
     d.className = "slide";
-    var hs = SIZES[s.img] || [1600, 1067];
+    var hs = imageSize(s.img);
     d.setAttribute("data-photo-protected", "");
     d.innerHTML = '<img class="protected-photo" width="' + hs[0] + '" height="' + hs[1] + '" src="' + heroSrc(s.img) +
-      '" srcset="' + photoSrcset(s.img) + '" sizes="100vw" alt="' + (ser.title || "") + " featuring " + ownerOf(ser, s.img) + '"' +
+      '" srcset="' + photoSrcset(s.img) + '" sizes="100vw" alt="' + (s.alt || ((ser.title || "") + " featuring " + ownerOf(ser, s.img))) + '"' +
       ' loading="eager" decoding="async" fetchpriority="' + (i === 0 ? "high" : "low") + '" style="object-position:' + (s.pos || "50% 50%") + '">';
     $("#hero-slides").appendChild(d);
   });
@@ -125,11 +151,11 @@
       "</div>" +
       '<div><div class="strip-wrap"><div class="strip" data-strip tabindex="0" role="list" aria-label="' + s.title + ' — drag or use the arrow keys">' +
         s.imgs.map(function (id, k) {
-          var frameSize = SIZES[id] || [1200, 1600];
+          var frameSize = imageSize(id);
           return '<figure data-photo-protected data-full="' + id + '" data-series="' + s.id + '" data-cursor="drag" role="listitem">' +
             '<img class="protected-photo" src="' + thumb(id) + '" srcset="' + photoSrcset(id) + '"' +
             ' sizes="auto, (max-width:620px) min(' + (52 * frameSize[0] / frameSize[1]).toFixed(2) + 'vh, ' + Math.round(420 * frameSize[0] / frameSize[1]) + 'px), min(' + (58 * frameSize[0] / frameSize[1]).toFixed(2) + 'vh, ' + Math.round(510 * frameSize[0] / frameSize[1]) + 'px)" width="' + frameSize[0] + '" height="' + frameSize[1] + '"' +
-            ' alt="' + s.title + " featuring " + ownerOf(s, id) + " — frame " + (k + 1) + '" loading="lazy" decoding="async">' +
+            ' alt="' + altOf(s, id, k) + '" loading="lazy" decoding="async">' +
             '<span class="fnum">' + pad(k + 1) + " / " + pad(s.imgs.length) + "</span></figure>";
         }).join("") +
       '</div><div class="strip-track"><i></i></div>' +
@@ -143,7 +169,7 @@
   /* muses — full-frame photographs, names only; click to open their reel. */
   (D.persons || []).forEach(function (p) {
     var frames = framesForPerson(p.name);
-    var sz = SIZES[p.img] || [1200, 1600];
+    var sz = imageSize(p.img);
     var c = document.createElement("button");
     c.type = "button";
     c.className = "person-card";
@@ -155,7 +181,7 @@
         '<img class="person-full protected-photo" width="' + sz[0] + '" height="' + sz[1] + '"' +
         ' src="' + thumb(p.img) + '" srcset="' + photoSrcset(p.img) + '"' +
         ' sizes="(max-width:420px) 100vw, (max-width:680px) 48vw, (max-width:1000px) 32vw, 20vw"' +
-        ' alt="' + p.name + ' — full portrait" loading="lazy" decoding="async">' +
+        ' alt="' + (p.alt || p.name + ' — full portrait') + '" loading="lazy" decoding="async">' +
       '</span>' +
       '<span class="pc-name"><b>' + p.name + '</b></span>';
     c.addEventListener("click", function () { openReel(frames, p.name + " — every frame"); });
@@ -186,7 +212,7 @@
   $("#about-sign").textContent = A.signoff || "";
   if (A.portrait && A.portrait.img) {
     var pimg = $("#about-portrait-img");
-    var psz = SIZES[A.portrait.img] || [1067, 1600];
+    var psz = imageSize(A.portrait.img);
     if (pimg) {
       pimg.width = psz[0]; pimg.height = psz[1];
       pimg.classList.add("protected-photo");
@@ -195,7 +221,7 @@
       pimg.setAttribute("srcset", photoSrcset(A.portrait.img));
       pimg.setAttribute("sizes", "(max-width:860px) 80vw, 360px");
       pimg.src = thumb(A.portrait.img);
-      pimg.alt = D.brand && D.brand.owner ? D.brand.owner + " — portrait" : "Photographer portrait";
+      pimg.alt = A.portrait.alt || (D.brand && D.brand.owner ? D.brand.owner + " — portrait" : "Photographer portrait");
     }
   }
   $("#about-stats").innerHTML = (A.stats || []).map(function (s) {
@@ -681,7 +707,7 @@
   function buildRail() {
     vRail.innerHTML = V.list.map(function (it, i) {
       return '<button data-photo-protected data-i="' + i + '" aria-label="frame ' + (i + 1) + '"><img class="protected-photo" src="' + thumb(it.id) +
-        '" srcset="' + photoSrcset(it.id) + '" sizes="66px" alt="" loading="lazy" decoding="async"></button>';
+        '" srcset="' + photoSrcset(it.id) + '" sizes="66px" alt="' + (it.alt || '') + '" loading="lazy" decoding="async"></button>';
     }).join("");
     $$("button", vRail).forEach(function (b) {
       b.addEventListener("click", function () { V.idx = +b.dataset.i; vRender(); });
@@ -701,13 +727,13 @@
     img.onload = function () {
       if (myToken !== V.token) return;
       el.classList.add("protected-photo");
-      el.alt = it.title + " featuring " + it.person + " — frame " + it.n;
+      el.alt = it.alt || it.title + " featuring " + it.person + " — frame " + it.n;
       prev.alt = "";
       el.sizes = "100vw";
       el.srcset = photoSrcset(it.id);
       el.src = img.currentSrc || img.src;
       if (img.naturalWidth) { el.width = img.naturalWidth; el.height = img.naturalHeight; }
-      else { var sz = SIZES[it.id]; if (sz) { el.width = sz[0]; el.height = sz[1]; } }
+      else { var sz = imageSize(it.id); if (sz) { el.width = sz[0]; el.height = sz[1]; } }
       if (!hasGSAP) { el.style.opacity = 1; prev.style.opacity = 0; V.layer = nextLayer; return; }
       gsap.set(el, { opacity: 0, scale: 1 });
       gsap.to(el, { opacity: 1, duration: FADE_DUR, ease: FADE_EASE });

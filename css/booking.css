@@ -43,7 +43,7 @@
 .aside-links{margin-top:35px}
 .aside-links>a,.phone-item{display:block;overflow-wrap:anywhere;border-top:1px solid var(--line);padding:19px 0;font-size:15px}
 .aside-links a:hover{color:var(--brass-lite)}
-.aside-links>a>span:not(.external-arrow),.phone-item>span{display:block;margin-bottom:5px;color:var(--bone-dim);font-size:11px;letter-spacing:.18em;text-transform:uppercase}
+.aside-links>a>.aside-label,.phone-item>span{display:block;margin-bottom:5px;color:var(--bone-dim);font-size:11px;letter-spacing:.18em;text-transform:uppercase}
 .external-arrow{display:inline-flex;width:14px;height:14px;color:var(--brass-lite);vertical-align:-2px}
 .external-arrow svg{display:block;width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:1.25;stroke-linecap:square;stroke-linejoin:miter}
 .aside-links>a>.external-arrow{float:right;margin-top:3px}
