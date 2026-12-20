@@ -1,9 +1,65 @@
+const ADMIN_PATH = /^\/admin(?:\/|$)/;
 const PROVIDER = 'github';
 const STATE_COOKIE = 'sveltia-oauth-state';
 const DEFAULT_SCOPE = 'repo';
 
+function unauthorized() {
+  return new Response('Unauthorized', {
+    status: 401,
+    headers: {
+      'Cache-Control': 'no-store',
+      'WWW-Authenticate': 'Basic realm="Restricted", charset="UTF-8"',
+    },
+  });
+}
+
+function decodeCredentials(request) {
+  const header = request.headers.get('Authorization') || '';
+  if (!header.startsWith('Basic ')) return null;
+
+  try {
+    const decoded = atob(header.slice(6));
+    const separator = decoded.indexOf(':');
+    if (separator < 0) return null;
+    return {
+      username: decoded.slice(0, separator),
+      password: decoded.slice(separator + 1),
+    };
+  } catch {
+    return null;
+  }
+}
+
+async function digest(value) {
+  return new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(value)));
+}
+
+function equalBytes(left, right) {
+  if (left.length !== right.length) return false;
+  let difference = 0;
+  for (let index = 0; index < left.length; index += 1) difference |= left[index] ^ right[index];
+  return difference === 0;
+}
+
+async function hasBasicAuth(credentials, env) {
+  if (!credentials || !env.ADMIN_USER || !env.ADMIN_PASS) return false;
+
+  const [actualUser, actualPass, expectedUser, expectedPass] = await Promise.all([
+    digest(credentials.username),
+    digest(credentials.password),
+    digest(env.ADMIN_USER),
+    digest(env.ADMIN_PASS),
+  ]);
+
+  return equalBytes(actualUser, expectedUser) && equalBytes(actualPass, expectedPass);
+}
+
 function serialize(value) {
   return JSON.stringify(value ?? null).replaceAll('<', '\\u003c');
+}
+
+function escapeRegExp(value) {
+  return value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 }
 
 function domainPatterns(value) {
@@ -11,7 +67,10 @@ function domainPatterns(value) {
     .split(',')
     .map((item) => item.trim().toLowerCase())
     .filter(Boolean)
-    .map((item) => new RegExp(`^${item.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replaceAll('\\*', '.+')}$`));
+    .map((item) => {
+      const escaped = escapeRegExp(item).split('\\*').join('.+');
+      return new RegExp(`^${escaped}$`);
+    });
 }
 
 function allowedHostname(hostname, env) {
@@ -89,14 +148,16 @@ function json(body, status = 200, headers = {}) {
 function corsHeaders(request, env) {
   const origin = request.headers.get('Origin');
   if (!origin) return null;
+
   try {
     if (!allowedHostname(new URL(origin).hostname, env)) return null;
   } catch {
     return null;
   }
+
   return {
     'Access-Control-Allow-Credentials': 'true',
-    'Access-Control-Allow-Headers': 'Accept, Content-Type',
+    'Access-Control-Allow-Headers': 'Accept, Authorization, Content-Type',
     'Access-Control-Allow-Methods': 'POST, OPTIONS',
     'Access-Control-Allow-Origin': origin,
     Vary: 'Origin',
@@ -111,6 +172,7 @@ function repoParts(env) {
 
 async function tokenRequest(body, env) {
   if (!env.GITHUB_CLIENT_ID || !env.GITHUB_CLIENT_SECRET) return null;
+
   try {
     return await fetch('https://github.com/login/oauth/access_token', {
       method: 'POST',
@@ -134,6 +196,7 @@ async function hasWriteAccess(token, env) {
   const parts = repoParts(env);
   if (!parts) return false;
   const [owner, repository] = parts;
+
   try {
     const response = await fetch(`https://api.github.com/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repository)}`, {
       headers: {
@@ -144,6 +207,7 @@ async function hasWriteAccess(token, env) {
       },
     });
     if (!response.ok) return false;
+
     const result = await response.json();
     const permissions = result.permissions || {};
     return permissions.push === true || permissions.maintain === true || permissions.admin === true;
@@ -174,8 +238,8 @@ async function handleAuthorize(request, env) {
   return new Response(null, {
     status: 302,
     headers: {
-      Location: `https://github.com/login/oauth/authorize?${params}`,
       'Cache-Control': 'no-store',
+      Location: `https://github.com/login/oauth/authorize?${params}`,
       'Set-Cookie': `${STATE_COOKIE}=${encodeURIComponent(state)}; HttpOnly; Max-Age=600; Path=/admin/oauth; SameSite=Lax; Secure`,
     },
   });
@@ -233,16 +297,43 @@ async function handleRefresh(request, env) {
   return json(result, response.status, headers);
 }
 
-export async function onRequest(context) {
-  const { request, env } = context;
-  const { pathname } = new URL(request.url);
-  const isAuthPath = pathname.endsWith('/auth');
-  const isCallbackPath = pathname.endsWith('/callback');
+async function fetchAdminOrigin(request) {
+  const url = new URL(request.url);
+
+  // GitHub Pages directory resolution can differ for a bare /admin request.
+  // Redirecting after authentication makes /admin and /admin/ resolve consistently.
+  if (url.pathname === '/admin') {
+    url.pathname = '/admin/';
+    return Response.redirect(url.href, 308);
+  }
+
+  return fetch(request);
+}
+
+async function handleAdmin(request, env) {
+  if (!(await hasBasicAuth(decodeCredentials(request), env))) return unauthorized();
+
+  const url = new URL(request.url);
+  const isAuthPath = url.pathname.endsWith('/auth');
+  const isCallbackPath = url.pathname.endsWith('/callback');
 
   if (isAuthPath && request.method === 'GET') return handleAuthorize(request, env);
   if (isCallbackPath && request.method === 'GET') return handleCallback(request, env);
-  if (isAuthPath && request.method === 'OPTIONS') return new Response(null, { status: 204, headers: corsHeaders(request, env) || {} });
+  if (isAuthPath && request.method === 'OPTIONS') {
+    return new Response(null, { status: 204, headers: corsHeaders(request, env) || {} });
+  }
   if (isAuthPath && request.method === 'POST') return handleRefresh(request, env);
 
-  return new Response('Not found', { status: 404, headers: { 'Cache-Control': 'no-store' } });
+  return fetchAdminOrigin(request);
 }
+
+export default {
+  async fetch(request, env) {
+    const url = new URL(request.url);
+
+    // The route is intentionally broad enough for /admin*, but only the exact
+    // /admin and /admin/* paths are private. Everything else passes untouched.
+    if (!ADMIN_PATH.test(url.pathname)) return fetch(request);
+    return handleAdmin(request, env);
+  },
+};

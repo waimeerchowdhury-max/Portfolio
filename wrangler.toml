@@ -1,3 +1,8 @@
-name = "theapostrophe-media"
+name = "theapostrophe-admin-gateway"
+main = "cloudflare/worker.js"
 compatibility_date = "2026-12-11"
-pages_build_output_dir = "."
+workers_dev = false
+
+[[routes]]
+pattern = "theapostrophe.media/admin*"
+zone_name = "theapostrophe.media"
