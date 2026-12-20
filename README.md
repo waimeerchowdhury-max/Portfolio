@@ -1,8 +1,9 @@
 # the’apostrophe portfolio
 
 A static photography portfolio for portraits, studio days, street work, and
-friends. It can be opened directly from `index.html` or served from the
-repository root; no build step or backend is required.
+friends. The public pages can be opened directly from `index.html` or served from
+the repository root; the optional protected CMS deployment uses Cloudflare Pages
+Functions as documented in `CLOUDFLARE.md`.
 
 ## Site
 
@@ -12,7 +13,8 @@ repository root; no build step or backend is required.
   The Analog Nights frame is not in the hero; the Night series remains intact.
 - **Series:** all 34 active frames across the same seven chapters.
 - **Muses:** temporarily hidden, with all five subjects and photo reels preserved. Remove `hidden` from the Muses section, navigation entries, and marker in `index.html` and `contact/index.html` to restore it.
-- **About:** copy remains editable in `js/data.js`.
+- **About and contact:** copy is loaded from the CMS-managed
+  `content/portfolio.json` file, with `js/data.js` retained as a local fallback.
 - **Contact:** `contact@theapostrophe.media` opens a mail link; Instagram links
   to `@theapostrophemedia`.
 - **Footer:** uses the white wordmark watermark PNG.
@@ -52,10 +54,16 @@ The script encodes at WebP quality 80 and requires Node.js and ImageMagick (`con
 
 ## Editing and local preview
 
-Edit `js/data.js` for the series, hero slides, featured Work photos, Muses,
-About copy, and contact details. Keep `imageSources`, `series`, `heroSlides`,
-and `js/sizes.js` in sync. `js/sizes.js` records oriented image dimensions so
-browsers can reserve the right space while images load.
+The production content source is `content/portfolio.json`, which is managed through
+Sveltia CMS at `/admin/` after the Cloudflare Pages protection is configured. The CMS
+can reorder, add, remove, and edit alt text for series images, as well as edit hero,
+About, Book Now, contact, and footer copy. `js/data.js` remains as a local-preview
+fallback and archive manifest; keep `js/sizes.js` in sync when adding responsive
+image renditions.
+
+See [`CLOUDFLARE.md`](CLOUDFLARE.md) for the required Basic Auth and GitHub OAuth
+variables. `/admin` is intentionally absent from public navigation and the sitemap,
+and is disallowed in `robots.txt`.
 
 To serve the site locally on port 8080:
 
@@ -71,19 +79,20 @@ logo images as lightweight deterrents, not copy protection. Screenshots, direct
 image URLs, source inspection, and browser tools can still save or reproduce
 images. `prefers-reduced-motion` is respected.
 
-## Booking page draft
+## Booking page
 
-The static booking page is at `contact/`. Its form currently prepares an email
-in the visitor's mail app; it does not send or store submissions itself. A
-working mail app is required and visitors must send the draft themselves. For
-direct delivery, connect a form backend before publishing. Confirm response-time and travel policies before launch.
+The booking page is at `contact/`. Its form submits in the background to Formspree
+and shows inline success or failure feedback without opening an email app. Confirm
+response-time and travel policies before launch.
 
 ## Static asset caching
 
-The production site is served by GitHub Pages, which does not support custom
-response headers from repository configuration. The one-year immutable cache
-policy therefore requires a CDN or hosting layer that supports custom headers;
-this repository alone cannot change the response. If configured there, set
-`Cache-Control: public, max-age=31536000, immutable` only for versioned static
-assets, and change their URL version whenever their content changes. Do not
-apply that policy to HTML or unversioned image URLs.
+The public files can be served from GitHub Pages, but the protected `/admin`
+route requires the Cloudflare Pages deployment described in [`CLOUDFLARE.md`](CLOUDFLARE.md).
+A static host alone cannot execute the Basic Auth or OAuth functions.
+
+The one-year immutable cache policy requires a CDN or hosting layer that supports
+custom response headers. If configured there, set `Cache-Control: public,
+max-age=31536000, immutable` only for versioned static assets, and change their URL
+version whenever their content changes. Do not apply that policy to HTML or
+unversioned image URLs.

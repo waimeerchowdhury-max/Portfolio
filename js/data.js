@@ -1,10 +1,9 @@
 /* ============================================================
-   the’apostrophe — content manifest
+   the’apostrophe — local content fallback
    ------------------------------------------------------------
-   Everything you may want to change lives here: the seven series,
-   frame ownership, hero sequence, about copy, and contact details.
-   Keep original source filenames in imageSources; the public site
-   uses optimized, watermarked WebP renditions from assets/img/watermarked/.
+   Production editors use content/portfolio.json through Sveltia CMS.
+   This manifest remains a file://-friendly fallback and preserves the
+   original upload inventory used by the responsive image generator.
    ============================================================ */
 window.SITE_DATA = {
 
