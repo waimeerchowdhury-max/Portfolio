@@ -1,23 +1,49 @@
 # Private Sveltia CMS setup
 
-The admin panel is intentionally not linked from the public site. It is served at
-`/admin/` and is protected by two independent checks:
+The public site is hosted by **GitHub Pages**. The custom domain
+`theapostrophe.media` is proxied through Cloudflare, so Cloudflare can run a
+standalone Worker on the `/admin*` route before the request reaches GitHub Pages.
 
-1. `functions/_middleware.js` requires HTTP Basic Authentication for `/admin` and
+The admin panel is intentionally not linked from the public site. It is served at
+`/admin/` and protected by two independent checks:
+
+1. `cloudflare/worker.js` requires HTTP Basic Authentication for `/admin` and
    every `/admin/*` request. It fails closed when the credentials are missing.
 2. After the gate, Sveltia CMS uses GitHub OAuth through
    `/admin/oauth/auth`. The OAuth callback exchanges the code server-side and
    verifies that the signed-in GitHub account has push, maintain, or admin
    permission on the configured repository before returning a token to Sveltia.
 
-The project must be deployed as a **Cloudflare Pages** project for the `functions/`
-directory and `wrangler.toml` to run. GitHub Pages serves the static files but does
-not execute Cloudflare Pages Functions, so it cannot enforce this protection.
+## Deploy the standalone Worker
 
-## Required Cloudflare variables and secrets
+The root `wrangler.toml` deploys `cloudflare/worker.js` as a regular Cloudflare
+Worker and binds it to this route:
 
-Set these in the Cloudflare Pages project under **Settings → Environment variables**
-for the Production environment. Mark credentials as encrypted secrets.
+```text
+theapostrophe.media/admin*
+```
+
+Deploy it from the repository root with:
+
+```sh
+npx wrangler login
+npx wrangler deploy
+```
+
+The Cloudflare zone for `theapostrophe.media` must be active, and the DNS record
+for the domain must remain proxied through Cloudflare (orange cloud). If you do
+not want to manage the route in `wrangler.toml`, add the same route in the Worker
+Dashboard under **Triggers → Routes**.
+
+The Worker passes every request outside `/admin` and `/admin/*` directly through
+to the existing GitHub Pages origin. It does not alter the public site, its
+navigation, or its static asset requests.
+
+## Required Worker variables and secrets
+
+Set these on the **Worker**, not in GitHub Pages or Cloudflare Pages. In the
+Cloudflare dashboard, use **Workers & Pages → theapostrophe-admin-gateway →
+Settings → Variables and Secrets**. Mark credentials as encrypted secrets.
 
 | Name | Type | Value |
 | --- | --- | --- |
@@ -26,22 +52,24 @@ for the Production environment. Mark credentials as encrypted secrets.
 | `GITHUB_CLIENT_ID` | Variable | GitHub OAuth App client ID |
 | `GITHUB_CLIENT_SECRET` | Secret | GitHub OAuth App client secret |
 | `GITHUB_REPO` | Variable | `waimeerchowdhury-max/Portfolio` |
-| `ALLOWED_DOMAINS` | Variable | `theapostrophe.media` (include `www.theapostrophe.media` only if it is also an intended CMS origin) |
+| `ALLOWED_DOMAINS` | Variable | `theapostrophe.media` |
 | `OAUTH_REDIRECT_URI` | Variable | `https://theapostrophe.media/admin/oauth/callback` |
 
 The exact Basic Auth names are **`ADMIN_USER`** and **`ADMIN_PASS`**. They are
 never included in the repository or sent to the browser.
 
-Equivalent Wrangler commands, using the actual Pages project name, are:
+Set the three secrets with Wrangler:
 
 ```sh
-npx wrangler pages secret put ADMIN_USER --project-name theapostrophe-media
-npx wrangler pages secret put ADMIN_PASS --project-name theapostrophe-media
-npx wrangler pages secret put GITHUB_CLIENT_SECRET --project-name theapostrophe-media
+npx wrangler secret put ADMIN_USER
+npx wrangler secret put ADMIN_PASS
+npx wrangler secret put GITHUB_CLIENT_SECRET
 ```
 
-The remaining non-secret values can be added in the Pages dashboard or with the
-Wrangler Pages environment-variable options.
+Set the remaining non-secret values in the Worker dashboard, or with the
+corresponding Wrangler secret/variable commands for your preferred workflow.
+Deploy again after changing Worker variables if the dashboard does not apply the
+new values immediately.
 
 ## GitHub OAuth App
 
@@ -50,13 +78,14 @@ Create a GitHub OAuth App with:
 - Homepage URL: `https://theapostrophe.media`
 - Authorization callback URL: `https://theapostrophe.media/admin/oauth/callback`
 
-The OAuth App requests the `repo` scope because Sveltia commits content and media
-to the repository. The callback worker independently checks the repository API's
+The Worker requests the `repo` scope because Sveltia commits content and media to
+the repository. The callback independently checks the repository API's
 `permissions.push`, `permissions.maintain`, or `permissions.admin` value, so a
 GitHub account with read-only access is rejected before Sveltia receives a token.
 
-After deploying, open `https://theapostrophe.media/admin/` and enter the Basic Auth
-credentials. The Sveltia sign-in screen then provides the GitHub OAuth step.
+After deployment and variable setup, open `https://theapostrophe.media/admin/` and
+enter the Basic Auth credentials. The Sveltia sign-in screen then provides the
+GitHub OAuth step.
 
 ## CMS content model
 

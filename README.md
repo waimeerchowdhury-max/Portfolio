@@ -2,8 +2,8 @@
 
 A static photography portfolio for portraits, studio days, street work, and
 friends. The public pages can be opened directly from `index.html` or served from
-the repository root; the optional protected CMS deployment uses Cloudflare Pages
-Functions as documented in `CLOUDFLARE.md`.
+the repository root; the optional protected CMS deployment uses a standalone
+Cloudflare Worker route as documented in `CLOUDFLARE.md`.
 
 ## Site
 
@@ -55,7 +55,7 @@ The script encodes at WebP quality 80 and requires Node.js and ImageMagick (`con
 ## Editing and local preview
 
 The production content source is `content/portfolio.json`, which is managed through
-Sveltia CMS at `/admin/` after the Cloudflare Pages protection is configured. The CMS
+Sveltia CMS at `/admin/` after the standalone Cloudflare Worker route is configured. The CMS
 can reorder, add, remove, and edit alt text for series images, as well as edit hero,
 About, Book Now, contact, and footer copy. `js/data.js` remains as a local-preview
 fallback and archive manifest; keep `js/sizes.js` in sync when adding responsive
@@ -87,9 +87,9 @@ response-time and travel policies before launch.
 
 ## Static asset caching
 
-The public files can be served from GitHub Pages, but the protected `/admin`
-route requires the Cloudflare Pages deployment described in [`CLOUDFLARE.md`](CLOUDFLARE.md).
-A static host alone cannot execute the Basic Auth or OAuth functions.
+The public files are served from GitHub Pages. The protected `/admin` route is
+intercepted by the standalone Cloudflare Worker route described in
+[`CLOUDFLARE.md`](CLOUDFLARE.md); GitHub Pages itself remains static and unchanged.
 
 The one-year immutable cache policy requires a CDN or hosting layer that supports
 custom response headers. If configured there, set `Cache-Control: public,
